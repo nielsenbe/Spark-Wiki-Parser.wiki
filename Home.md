@@ -22,8 +22,6 @@ Once the simple tree has been generated it is easy to save it to the desired for
   *  We also assume that this data will be used in bulk and that minor parsing errors are not a huge concern.
 * Take advantage of Spark's built in data import and export functionality.
   * No need to reinvent the wheel.
-* Provide examples as a springboard for researchers.
-  * There are numerous ways to utilize WikiMedia data.  We want to provide starter templates in the form of notebooks to act as an aid.
-* Provide Apache Zeppelin notebooks (for Azure HDInsight and AWS EMR) to minimize hassle.
+* Provide Apache Zeppelin notebooks (for Azure HDInsight and AWS EMR) to minimize hassle of data prep and provide examples for ways to utilize the data.
 
 ## Next Steps
