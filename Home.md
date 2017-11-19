@@ -1,4 +1,4 @@
-# Spark-Wiki-Parser
+## Introduction
 Spark-Wiki-Parser is an Apache Spark based framework for parsing and extracting MediaWiki dumps (Wikipedia, Wiktionary, Wikidata).  It uses the Sweble parser to do the initial syntax tree generation.  The app then cleans, enriches, and condenses the tree down to a flattened format.  From there it can be exported to JSON, CSV, Parquet, etc.
 
 MediaWiki is a large family, but at the moment the framework can parse the following MW sources:
@@ -12,3 +12,18 @@ This framework does not contain code for the raw parsing of the Wiki markup.  Ra
 
 The output of the parser is a simplified syntax tree or simple tree for short.
 Once the simple tree has been generated it is easy to save it to the desired format.  The framework's default persistence method is Parquet, but many others will work.
+
+## Project Goals
+* Grant researchers easy access to the data stored in the MediaWiki family.
+  * Unfortunately the MediaWiki syntax is not trivial to parse.  In addition each member of the MediaWiki family interprets the MediaWiki markup in a slightly different way.
+  * This project aims at abstracting away the complexity of data preparation so the researchers can focus on analysis.
+* Focus on content and semantics over formatting and syntax.
+  * This project assumes that the user is less concerned about formatting (bold, italics, element positioning) and more about what the content.
+  *  We also assume that this data will be used in bulk and that minor parsing errors are not a huge concern.
+* Take advantage of Spark's built in data import and export functionality.
+  * No need to reinvent the wheel.
+* Provide examples as a springboard for researchers.
+  * There are numerous ways to utilize WikiMedia data.  We want to provide starter templates in the form of notebooks to act as an aid.
+* Provide Apache Zeppelin notebooks (for Azure HDInsight and AWS EMR) to minimize hassle.
+
+## Next Steps
