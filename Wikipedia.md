@@ -110,3 +110,6 @@ The Wikipedia parser has one public method: parseWiki.  It takes an input case c
 
 WkpParser
 * parseWiki(input: InputPage, wkpconfig: WkpParserConfiguration): WikipediaArticle
+
+## Dependencies
+* org.sweble.wikitext:swc-engine [Site](https://github.com/sweble/sweble-wikitext)
