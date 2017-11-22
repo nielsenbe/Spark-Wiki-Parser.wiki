@@ -2,7 +2,7 @@
 Spark-Wiki-Parser is an Apache Spark based framework for parsing and extracting MediaWiki dumps (Wikipedia, Wiktionary, Wikidata).  It uses the Sweble parser to do the initial syntax tree generation.  The app then cleans, enriches, and condenses the tree down to a flattened format.  From there it can be exported to JSON, CSV, Parquet, etc.
 
 MediaWiki is a large family, but at the moment the framework can parse the following MW sources:
-* Wikipedia
+* Wikipedia (In progress)
 * WikiSource (Future)
 * Wiktionary (Future)
 * Wikidata (Future)
