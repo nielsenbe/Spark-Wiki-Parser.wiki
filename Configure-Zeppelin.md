@@ -1,4 +1,4 @@
-Due to the early alpha nature of this client, some extra configuration of Zeppelin is needed.  Once the JAR is in a proper repository this will be easier.
+**Due to the early alpha nature of this client, some extra configuration of Zeppelin is needed.  Once this project's JAR is in a proper repository this will be easier.**
 
 The SparkWikiParser.jar needs to be copied to the head node of the Spark Cluster.  The easiest way to do this is to SSH into the head node and run this command:
 
