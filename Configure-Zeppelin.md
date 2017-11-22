@@ -2,8 +2,8 @@ Due to the early alpha nature of this client, some extra configuration of Zeppel
 
 The SparkWikiParser.jar needs to be copied to the head node of the Spark Cluster.  The easiest way to do this is to SSH into the head node and run this command:
 
-sudo mkdir /usr/jar
-sudo aws s3 cp s3://{YourBucketName}/SparkWikiParser.jar /usr/jar/SparkWikiParser.jar
+`sudo mkdir /usr/jar`
+`sudo aws s3 cp s3://{YourBucketName}/SparkWikiParser.jar /usr/jar/SparkWikiParser.jar`
 
 On the interpreter page, edit the Spark interpreter and add the following dependencies:
 com.databricks:spark-xml_2.11:0.4.1
