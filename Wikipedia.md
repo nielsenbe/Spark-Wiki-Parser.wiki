@@ -15,8 +15,23 @@ Do not use these file formats:
 * pages-meta-current = Contains user pages and discussion pages.  These are not supported by the parser.
 * pages-meta-history = Contains all revisions for a page.  This greatly increases the size and the parser is not set up to handle multiple revisions.
 
+## Overview
+At its core a Wikipedia page can be broken into 6 fundamental elements: Headers, text, templates, links, tags, and tables.
+
+Header: These render as traditional HTML H1, H2, H3, etc elements.  They are used to divide the text into sections.
+
+Text: Natural language part of the page.  This also includes formatting elements like bold, italics, lists, etc.  This parser focuses on content and not formatting.  The text is retained, but the formatting is discarded.
+
+Templates: These are a way to share common code among pages.  For example a template called example1 may be defined as: 
+`[WikiLink][WikiLink2]This is example text`
+Whenever a page calls {{example1}} the render will substitute the template for the defined code.  By default this parser does not expand the templates.  We provide code that can achieve this to a limited degree in post processing.
+
+Tags: Mediawiki has the ability to define custom HTML tags.  For the most part, the Sweble parser is not able to handle them and they end up in this bucket.  The most common ones are pre, ref, and math.
+
+Tables: These are converted to standard HTML tables.  Most tables are designed for human and not computer consumption.  Rather than trying to parse all possible combinations we leave the table in its HTML format and let the caller deal with it.
+
 # Domain Classes
-The parser converts the xml dump into this hierarchy.  Descriptions can be found in the doc strings.
+The parser converts the xml dump into this hierarchy.  Descriptions can be found in their doc strings.
 
 WikipediaArticle
 * id: Long
@@ -78,3 +93,20 @@ WikipediaTable
 * elementId: Int
 * caption: String
 * html: String
+
+## Configuration
+Descriptions can be found in the doc strings.
+
+WkpParserConfiguration
+* parseText: Boolean
+* parseTemplates: Boolean
+* parseLinks: Boolean
+* parseTags: Boolean
+* parseTables: Boolean
+* parseRefTags: Boolean
+
+## Parser
+The Wikipedia parser has one public method: parseWiki.  It takes an input case class and a configuration object.  It assumes some other process has converted the xml element to the case class.  In most cases this will be Spark.  However, the parser has no dependencies on Spark and can be used by other frameworks or even locally.
+
+WkpParser
+* parseWiki(input: InputPage, wkpconfig: WkpParserConfiguration): WikipediaArticle
