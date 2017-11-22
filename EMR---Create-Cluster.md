@@ -14,3 +14,6 @@ AWS Elastmic Map Reduce (EMR) is a great tool for quickly setting up Spark clust
 
 ### Additional Reading
 [Intro to Amazon EMR](http://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-gs.html)
+
+### Next Steps
+[Configure Zeppelin](https://github.com/nielsenbe/Spark-Wiki-Parser/wiki/EMR---Configure-Zeppelin)
