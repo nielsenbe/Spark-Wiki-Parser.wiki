@@ -25,3 +25,5 @@ Once the simple tree has been generated it is easy to save it to the desired for
 * Provide Apache Zeppelin notebooks (for Azure HDInsight and AWS EMR) to minimize hassle of data prep and provide examples for ways to utilize the data.
 
 ## Next Steps
+
+[Getting Started](https://github.com/nielsenbe/Spark-Wiki-Parser/wiki/Getting-Started)
