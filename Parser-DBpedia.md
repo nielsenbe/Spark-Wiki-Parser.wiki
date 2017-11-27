@@ -1,10 +1,10 @@
 Dbpedia data is Wikipedia data that has been preparsed.  The choice between using the Wikipedia parser and DBpedia parser depends on your needs.
-####Dbpedia
+#### Dbpedia
 * 6-12 months out of date
 * Does not contain revision history.
 * Elements tend to be heavily sanitized and cleaned.
 
-####Wikipedia
+#### Wikipedia
 * 1-2 weeks out of date
 * You can pull all revision history if needed.
 * Contains more information on element location in article(which header it belongs to and in which order)
