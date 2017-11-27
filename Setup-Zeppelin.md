@@ -12,6 +12,4 @@ com.databricks:spark-xml_2.11:0.4.1
 
 org.sweble.wikitext:swc-engine:3.1.6
 
-org.sweble.wikitext:swc-parser-lazy:3.1.6
-
 /usr/jar/SparkWikiParser.jar
