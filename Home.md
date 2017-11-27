@@ -13,6 +13,8 @@ This framework does not contain code for the raw parsing of the Wiki markup.  Ra
 The output of the parser is a simplified syntax tree or simple tree for short.
 Once the simple tree has been generated it is easy to save it to the desired format.  The framework's default persistence method is Parquet, but many others will work.
 
+The other half of the project is the data science notebooks.  These showcase simple and complex use cases for the parser.
+
 ## Project Goals
 * Grant researchers easy access to the data stored in the MediaWiki family.
   * Unfortunately the MediaWiki syntax is not trivial to parse.  In addition each member of the MediaWiki family interprets the MediaWiki markup in a slightly different way.
