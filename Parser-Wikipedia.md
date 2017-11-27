@@ -1,3 +1,19 @@
+Dbpedia data is Wikipedia data that has been preparsed.  The choice between using the Wikipedia parser and DBpedia parser depends on your needs.
+#### Dbpedia
+* 6-12 months out of date
+* Does not contain revision history.
+* Elements tend to be heavily sanitized and cleaned.
+* Faster to ingest (as the hard part: Wikitext parsing, has already been done.)
+
+#### Wikipedia
+* 1-2 weeks out of date
+* You can pull all revision history if needed.
+* Contains more information on element location in article(which header it belongs to and in which order)
+* Parser offers more flexibility in how things are interpreted.
+* Good for exploration if you are not sure exactly what you want.
+
+In general it is probably better to go with the [DBpedia parser](https://github.com/nielsenbe/Spark-Wiki-Parser/wiki/Parser-DBpedia)data unless you have some special needs.
+
 ## Data Source
 This application reads data from the MediaWiki xml dump files.  These are BZ2 compressed XML files.  Wikipedia is the largest (~ 13 GB compressed).  They also break the files into 50 smaller parts (useful for testing).  
 Main site:
@@ -10,10 +26,11 @@ Main site:
 * enwiki-[date]-pages-articles.xml.bz2 = Full backup
 * enwiki-[date]-pages-articles1.xml-p[id].bz2 = Full backup divided into 50 pieces
 
-Do not use these file formats:
+Caution using this file format:
+* pages-meta-history = Contains all revisions for a page.  This greatly increases the size (into terabytes) and for most tasks is not needed.
 
+Do not use this file format:
 * pages-meta-current = Contains user pages and discussion pages.  These are not supported by the parser.
-* pages-meta-history = Contains all revisions for a page.  This greatly increases the size and the parser is not set up to handle multiple revisions.
 
 ## Overview
 At its core a Wikipedia page can be broken into 6 fundamental elements: Headers, text, templates, links, tags, and tables.
