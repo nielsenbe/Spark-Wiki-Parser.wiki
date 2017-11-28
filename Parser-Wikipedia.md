@@ -32,6 +32,9 @@ Caution using this file format:
 Do not use this file format:
 * pages-meta-current = Contains user pages and discussion pages.  These are not supported by the parser.
 
+## Spark Requirements
+The current articles Wikipedia dump is about 14GB.  In order to cache the parsed version in memory the cluster will need roughly 250GB of RAM.  The processing is very parallel as parsing time decreases in a roughly linear fashion with core count.  Practical experience shows that the total time to parse is 2400 minutes divided by core count.
+
 ## Overview
 At its core a Wikipedia page can be broken into 6 fundamental elements: Headers, text, templates, links, tags, and tables.
 
