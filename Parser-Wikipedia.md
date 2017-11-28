@@ -53,7 +53,7 @@ Tables: These are converted to standard HTML tables.  Most tables are designed f
 # Domain Classes
 The parser converts the xml dump into this hierarchy.  Descriptions can be found in their doc strings.
 
-WikipediaArticle
+WikipediaPage
 * id: Long
 * title: String
 * redirect: String
@@ -70,7 +70,7 @@ WikipediaArticle
 * tables: List[WikipediaTable]
 
 WikipediaHeader
-* parentArticleId: Int
+* parentPageId: Int
 * headerId: Int
 * title: String
 * level: Int
@@ -78,12 +78,12 @@ WikipediaHeader
 * isAncillary: Boolean
 
 WikipediaText 
-* parentArticleId: Int
+* parentPageId: Int
 * parentHeaderId: Int
 * text: String
 
 WikipediaTemplate
-* parentArticleId: Int
+* parentPageId: Int
 * parentHeaderId: Int
 * elementId: Int
 * templateType: String
@@ -91,7 +91,7 @@ WikipediaTemplate
 * parameters: List[(String, String)]
 
 WikipediaLink
-* parentArticleId: Int
+* parentPageId: Int
 * parentHeaderId: Int
 * elementId: Int
 * destination: String
@@ -101,14 +101,14 @@ WikipediaLink
 * pageBookmark: String
 
 WikipediaTag
-* parentArticleId: Int
+* parentPageId: Int
 * parentHeaderId: Int
 * elementId: Int
 * tag: String
 * tagValue: String
 
 WikipediaTable
-* parentArticleId: Int
+* parentPageId: Int
 * parentHeaderId: Int
 * elementId: Int
 * caption: String
@@ -129,7 +129,7 @@ WkpParserConfiguration
 The Wikipedia parser has one public method: parseWiki.  It takes an input case class and a configuration object.  It assumes some other process has converted the xml element to the case class.  In most cases this will be Spark.  However, the parser has no dependencies on Spark and can be used by other frameworks or even locally.
 
 WkpParser
-* parseWiki(input: InputPage, wkpconfig: WkpParserConfiguration): WikipediaArticle
+* parseWiki(input: InputPage, wkpconfig: WkpParserConfiguration): WikipediaPage
 
 ## Dependencies
 * org.sweble.wikitext:swc-engine [Site](https://github.com/sweble/sweble-wikitext)
