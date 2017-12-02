@@ -10,6 +10,8 @@ Dbpedia data is Wikipedia data that has been preparsed.  The choice between usin
 #### Use Dbpedia if:
 * None of the special cases for using Wikipedia apply.
 
+In general it is probably better to go with the DBpedia data unless you have some special needs.  See the [Wikipedia Parser](https://github.com/nielsenbe/Spark-Wiki-Parser/wiki/Parser-Wikipedia) page for more info.
+
 ## Data Source
 This application reads data from the MediaWiki xml dump files.  These are BZ2 compressed XML files.  Wikipedia is the largest (~ 13 GB compressed).  They also break the files into 50 smaller parts (useful for testing).  
 Main site:
