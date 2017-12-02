@@ -35,7 +35,9 @@ Do not use this file format:
 The basic element of the dump files is the 'page'.  All pages have roughly the same element layout.  A page can be a redirect (no wikitext), a standard Wikipedia article, a template, or a variety of other constructs.
 
 ## Spark Requirements
-The current articles Wikipedia dump is about 14GB.  In order to cache the parsed version in memory the cluster will need roughly 250GB of RAM.  The processing is very parallel as parsing time decreases in a roughly linear fashion with core count.  Practical experience shows that the total time to parse is 2400 minutes divided by core count.
+Processing the dump is memory and processing intensive.  For best performance in parsing experience has shown that 40 cores and 300GB of RAM is a good minimum.  The processing is very parallel as parsing time decreases in a roughly linear fashion with core count.  Practical experience shows that the total time to parse is 2400 minutes divided by core count.
+
+One the dump has been converted to Parquet or another compressed format then cluster size can drop dramatically.  Good performance has been show on clusters as small as 16 cores and 100 GB of RAM.
 
 ## Overview
 At its core a Wikipedia page can be broken into 6 fundamental elements: Headers, text, templates, links, tags, and tables.
