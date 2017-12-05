@@ -114,6 +114,7 @@ WikipediaTable
 * parentHeaderId: Int
 * elementId: Int
 * caption: String
+* tableType: String
 * html: String
 
 ## Configuration
