@@ -19,13 +19,13 @@ The pros and cons can be found on the (DBPedia parser)[https://github.com/nielse
 ## Cluster configuration
 Theoretically the parser should work with any version of Spark.  However, the notebooks have been configured with the assumption that Spark 2.0+ is being used.  Certain frameworks (such as the NLP library) may require a later version.
 
-The minimum size of the cluster will depend on which data source you are utilizing.  The initial parse is by far the most demanding.  If you are using a flexible cluster(EMR, HDInsight) then it may make sense to spin up a stronger cluster for parsing and then scale down for analysis.  Each parser has a section on recommended core count and RAM.
+The minimum size of the cluster will depend on which data source you are utilizing.  The Wikipedia parser is by far the most demanding.  If you are using a flexible cluster(EMR, HDInsight) then it may make sense to spin up a stronger cluster for parsing and then scale down for analysis.  Each parser has a section on recommended core count and RAM.
 
 We have provided basic instructions for spinning up clusters in Azure and AWS.
 
-All of the instructions / tutorials are provided in Apache Zeppelin / Jupyter notebooks.  Therefore it would make sense to have this installed on your cluster.  If you are using EMR or HDInsight then Zeppelin comes pre-installed.
+All of the instructions / tutorials are provided in Apache Zeppelin notebooks.  Therefore it would make sense to have this installed on your cluster.  If you are using EMR or HDInsight then Zeppelin comes pre-installed.
 
-## Data Source
+## Acquiring the data dumps
 See each parser's page for details on acquiring the data dumps.
 
 ## Next Steps
