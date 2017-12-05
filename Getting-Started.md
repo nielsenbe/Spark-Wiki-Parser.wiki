@@ -1,6 +1,4 @@
-The first thing you will need is an Apache Spark cluster.  
-
-## Target Audience
+## Does this application make sense for your needs?
 
 This application is designed to be used with Apache Spark and a cluster.  This application will also work in local mode, but you'll probably want to use a partial dump file for testing.  You can parse a full file using a single node, it'll just take a while. (8+ hours)  If you have no intention to use a cluster then you may want to look into these projects:
 * [json-wikipedia](https://github.com/diegoceccarelli/json-wikipedia)
@@ -8,7 +6,7 @@ This application is designed to be used with Apache Spark and a cluster.  This a
 
 There are some advantages to using this project over the others even in a single node.  You get to take advantage of Spark data interoperability and export to a variety of formats.
 
-The output of this parser is designed to be consumed by computers.  While the output text is mostly human readable all formatting has been stripped out.  We also do not try to be super accurate in the parsing.  Trying to track down every edge case of a mis-parsed article is not worth while.
+The output of this parser is designed to be consumed by computers and aggregated.  While the output text is mostly human readable all formatting has been stripped out.  We also do not try to be super accurate in the parsing.  Trying to track down every edge case of a mis-parsed article is not worth while.
 
 ## Which data source to use?
 
