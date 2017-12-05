@@ -30,3 +30,4 @@ See each parser's page for details on acquiring the data dumps.
 
 ## Next Steps
 [EMR Create Cluster](https://github.com/nielsenbe/Spark-Wiki-Parser/wiki/Setup-Spark-Cluster-EMR)
+[Azure Create Cluster](https://github.com/nielsenbe/Spark-Wiki-Parser/wiki/Setup-Spark-Cluster-Azure)
