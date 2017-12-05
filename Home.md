@@ -1,21 +1,21 @@
 ## Introduction
-Spark-Wiki-Parser is an Apache Spark based framework for parsing and extracting MediaWiki dumps (Wikipedia, Wiktionary, Wikidata).  It uses the Sweble parser to do the initial syntax tree generation.  The app then cleans, enriches, and condenses the tree down to a flattened format.  From there it can be exported to JSON, CSV, Parquet, etc.
-
-Apache Spark makes sense because parsing these data dumps is a highly parallel task.  In addition the data frame/data set API make joining and cross analysis extremely easy.
+The goal of the Spark-Wiki-Parser project is to enable researchers and machine learning experts to quickly extract insights and value from the [MediaWiki](https://wikimediafoundation.org/wiki/Our_projects) and [DBpedia]( http://wiki.dbpedia.org/) data dumps.  The project is split into two parts: the Scala based parser and notebooks.  The Scala parser is platform neutral, but has been designed to work best with Apache Spark.  It reads the data dumps and extracts them to a common simplified format.  The notebooks are designed to showcase ways to utilize the parser and Apache Spark in AI and machine learning tasks.
 
 MediaWiki is a large family, but at the moment the framework can parse the following MW sources:
 * Wikipedia (In progress)
+* DBPedia (In progress)
 * WikiSource (Future)
 * Wiktionary (Future)
 * Wikidata (Future)
-* DBPedia (Future)
 
-This framework does not contain code for the raw parsing of the Wiki markup.  Rather it acts as a wrapper for the Sweble parser.  Sweble produces a deep and complex abstract syntax tree.  Most of the code in this project revolves around taking that syntax tree and flattening, cleaning, and enriching it.
+This framework does not contain code for the raw parsing of the Wiki markup.  Rather it acts as a wrapper for the Sweble parser.  Sweble produces a deep and complex abstract syntax tree.  Most of the parser code in this project revolves around taking that syntax tree and flattening, cleaning, and enriching it.
 
 The output of the parser is a simplified syntax tree or simple tree for short.
 Once the simple tree has been generated it is easy to save it to the desired format.  The framework's default persistence method is Parquet, but many others will work.
 
 The other half of the project is the data science notebooks.  These showcase simple and complex use cases for the parser.
+
+Apache Spark was chosen to host this code for a number of reasons.  The primary reason is that it offers excellent support for working with numerous data formats.  Reading the compressed BZ2 Wikipedia dump is just a few lines of code.  The secondary reason is taking advantage of the utility of Spark's data frame and machine learning libraries.  The data frame / data set library makes analyzing and joining data simple.  The machine learning library is a wealth of useful tools and utilities.  Lastly Spark is useful in handling the data dumps sizes.  An uncompressed Wikipedia dump is around 70GB.
 
 ## Project Goals
 * Grant researchers easy access to the data stored in the MediaWiki family.
