@@ -1,5 +1,5 @@
 ## Introduction
-The goal of the Spark-Wiki-Parser project is to enable researchers and machine learning experts to quickly extract insights and value from the [MediaWiki](https://wikimediafoundation.org/wiki/Our_projects) data dumps.  The project is split into two parts: the Scala based parser and notebooks.  The Scala parser is platform neutral, but has been designed to work best with Apache Spark.  It reads the data dumps and extracts them to a common simplified format.  The notebooks are designed to showcase ways to utilize the parser and Apache Spark in AI and machine learning tasks.
+The goal of the Spark-Wiki-Parser project is to enable researchers and machine learning experts to quickly extract insights and value from the Wikipedia data dumps.  The Wikipedia data is stored in an custom markdown language called [Wikitext](https://www.mediawiki.org/wiki/Wikitext).  While it is user friendly and provides a huge amount of flexibility to editors, it is notoriously difficult to parse with a machine.
 
 This framework does not contain code for the raw parsing of the Wiki markup.  Rather it acts as a wrapper for the Sweble parser.  Sweble produces a deep and complex abstract syntax tree.  Most of the parser code in this project revolves around taking that syntax tree and flattening, cleaning, and enriching it.
 
@@ -11,8 +11,7 @@ The other half of the project is the data science notebooks.  These showcase sim
 Apache Spark was chosen to host this code for a number of reasons.  The primary reason is that it offers excellent support for working with numerous data formats.  Reading the compressed BZ2 Wikipedia dump is just a few lines of code.  The secondary reason is taking advantage of the utility of Spark's data frame and machine learning libraries.  The data frame / data set library makes analyzing and joining data simple.  The machine learning library is a wealth of useful tools and utilities.  Lastly Spark is useful in handling the data dumps sizes.  An uncompressed Wikipedia dump is around 70GB.
 
 ## Project Goals
-* Grant researchers easy access to the data stored in the MediaWiki family.
-  * Unfortunately the MediaWiki syntax is not trivial to parse.  In addition each member of the MediaWiki family interprets the MediaWiki markup in a slightly different way.
+* Grant researchers easy access to the data stored in the Wikipedia data dump.
   * This project aims at abstracting away the complexity of data preparation so the researchers can focus on analysis.
   * A heavy focus is put on taking advantage of Spark's dataframe/dataset API.  
 * Focus on content and semantics over formatting and syntax.
@@ -20,7 +19,6 @@ Apache Spark was chosen to host this code for a number of reasons.  The primary 
   *  We also assume that this data will be used in bulk and that minor parsing errors are not a huge concern.
 * Take advantage of Spark's built in data import and export functionality.
   * No need to reinvent the wheel.
-* Provide Apache Zeppelin notebooks (for Azure HDInsight and AWS EMR) to minimize hassle of data prep and provide examples for ways to utilize the data.
 
 ## Next Steps
 
