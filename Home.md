@@ -4,7 +4,8 @@ This application uses Apache Spark to parse a Wikipedia dump, clean it, and conv
 ## How is this software different from other parsers?
 It is true that there are many [Wikipedia parsers](https://www.mediawiki.org/wiki/Alternative_parsers) out there. This parser offers the following:
 - Native Spark integration
-- Does significant cleaning and flattening of data.
+- Does significant cleaning and formatting of the parser output
+- Flattens the output into more manageable formats
 
 ## Why Spark?
 Apache Spark was chosen for a number of reasons.  The primary reason is that it offers excellent support for working with numerous data formats.  Reading the compressed BZ2 Wikipedia dump is just a few lines of code.  The secondary reason is taking advantage of the utility of Spark's data frame and machine learning libraries.  The data frame / data set library makes analyzing and joining data simple.  The machine learning library is a wealth of useful tools and utilities.  Lastly Spark is useful in handling the data dump sizes.  An uncompressed Wikipedia dump is around 80GB.
