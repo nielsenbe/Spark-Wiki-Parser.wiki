@@ -1,19 +1,5 @@
-Dbpedia data is Wikipedia data that has been preparsed.  The choice between using the Wikipedia parser and DBpedia parser depends on your needs.
-#### Use Wikipedia if
-* You need fresh data.  Wikipedia is 1-2 weeks lag, whereas DBPedia is 6-12 months.
-* You need to analyze revision history.
-* You need to know which header an element belongs to.
-* You need to know element order in a page.
-* You need flexibility in how the parser operates.
-* You don't know exactly what you need and want to explore.
-
-#### Use Dbpedia if:
-* None of the special cases for using Wikipedia apply.
-
-In general it is probably better to go with the DBpedia data unless you have some special needs.  See the [DBpedia Parser](https://github.com/nielsenbe/Spark-Wiki-Parser/wiki/Parser-DBpedia) page for more info.
-
 ## Data Source
-This application reads data from the MediaWiki xml dump files.  These are BZ2 compressed XML files.  Wikipedia is the largest (~ 13 GB compressed).  They also break the files into 50 smaller parts (useful for testing).  
+This application reads data from the MediaWiki xml dump files.  These are BZ2 compressed XML files.  Wikipedia is the largest (~ 15 GB compressed).  They also break the files into 50 smaller parts (useful for testing).  
 Main site:
 
 [Wikimedia Downloads](https://dumps.wikimedia.org/backup-index.html)
@@ -33,9 +19,12 @@ Do not use this file format:
 The basic element of the dump files is the 'page'.  All pages have roughly the same element layout.  A page can be a redirect (no wikitext), a standard Wikipedia article, a template, or a variety of other constructs.
 
 ## Spark Requirements
-Processing the dump is memory and processing intensive.  For best performance in parsing experience has shown that 40 cores and 300GB of RAM is a good minimum.  The processing is very parallel as parsing time decreases in a roughly linear fashion with core count.  Practical experience shows that the total time to parse is 2400 minutes divided by core count.
+Recommended Spark 2.0+  The parser may work on older versions but they are not supported.
 
-One the dump has been converted to Parquet or another compressed format then cluster size can drop dramatically.  Good performance has been show on clusters as small as 16 cores and 100 GB of RAM.
+Processing the dump is compute intensive.  For best performance in parsing experience has shown that 40 
+cores and 150GB of RAM is a good minimum.  The parsing time decreases in a roughly linear fashion with core count.
+
+Once the database has been built running analysis on it requires far less resources.
 
 ## Overview
 At its core a Wikipedia page can be broken into 6 fundamental elements: Headers, text, templates, links, tags, and tables.
@@ -52,7 +41,7 @@ Tags: Mediawiki has the ability to define custom HTML tags.  For the most part, 
 
 Tables: These are converted to standard HTML tables.  Most tables are designed for human and not computer consumption.  Rather than trying to parse all possible combinations we leave the table in its HTML format and let the caller deal with it.
 
-# Domain Classes
+# Data Dictionary
 The parser converts the xml dump into this hierarchy.  Descriptions can be found in their doc strings.
 
 WikipediaPage
@@ -127,9 +116,6 @@ WkpParserConfiguration
 * parseTags: Boolean
 * parseTables: Boolean
 * parseRefTags: Boolean
-
-## Parser
-The Wikipedia parser has one public method: parseWiki.  It takes an input case class and a configuration object.  It assumes some other process has converted the xml element to the case class.  In most cases this will be Spark.  However, the parser has no dependencies on Spark and can be used by other frameworks or even locally.
 
 WkpParser
 * parseWiki(input: InputPage, wkpconfig: WkpParserConfiguration): WikipediaPage
