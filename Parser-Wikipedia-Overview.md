@@ -33,7 +33,17 @@ Tags: Mediawiki has the ability to define custom HTML tags.  For the most part, 
 
 Tables: These are converted to standard HTML tables.  Most tables are designed for human and not computer consumption.  Rather than trying to parse all possible combinations we leave the table in its HTML format and let the caller deal with it.
 
-# Data Dictionary
+## Parser work flow
+1. Decompress dump file
+2. Separate XML elements into pages
+3. For each page extract metadata and parse using the Sweble Engine
+4. Break page into components (headers, links, text, templates, etc)
+5. Use Spark SQL to clean and format
+6. Save to Spark tables (default is Parquet, user can override)
+
+## Cleaning steps
+
+## Data Dictionary
 This is the format of the database when the default settings are used.
 
 ## Other resources
