@@ -7,8 +7,15 @@ It is true that there are many [Wikipedia parsers](https://www.mediawiki.org/wik
 - Does significant cleaning and formatting of the parser output
 - Flattens the output into more manageable formats
 
+## Does this application make sense for your needs?
+This application is designed to be used with Apache Spark and a cluster.  This application will also work in local mode, but you'll probably want to use a partial dump file for testing.  You can parse a full file using a single node, it'll just take a while. (8+ hours)  If you have no intention to use a cluster or don't need the data cleaning this app provides then you may want to look into these projects:
+* [json-wikipedia](https://github.com/diegoceccarelli/json-wikipedia)
+* [wikiextractor](https://github.com/attardi/wikiextractor)
+* [mwparserfromhell](https://github.com/earwig/mwparserfromhell)
+* [All Parsers](https://www.mediawiki.org/wiki/Alternative_parsers)
+
 ## Why Spark?
-Apache Spark was chosen for a number of reasons.  The primary reason is that it offers excellent support for working with numerous data formats.  Reading the compressed BZ2 Wikipedia dump is just a few lines of code.  The secondary reason is taking advantage of the utility of Spark's data frame and machine learning libraries.  The data frame / data set library makes analyzing and joining data simple.  The machine learning library is a wealth of useful tools and utilities.  Lastly Spark is useful in handling the data dump sizes.  An uncompressed Wikipedia dump is around 80GB.
+Apache Spark was chosen for a number of reasons.  The primary reason is that it offers excellent support for working with numerous data formats.  Reading the compressed BZ2 Wikipedia dump is just a few lines of code.  The secondary reason is taking advantage of Spark's data frame and machine learning libraries.  The data frame / data set library makes analyzing and joining data simple.  The machine learning library has a wealth of useful tools.  Lastly Spark makes the dump's size (15GB compressed ~80GB uncompressed) manageable.
 
 ## Project Goals
 * Grant researchers easy access to the data stored in the Wikipedia data dump.
