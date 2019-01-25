@@ -11,10 +11,15 @@ Maven coordinates:  com.databricks:spark-xml_2.11:[version]
 Full path of dump file.  Path format will vary depending on source system(HDFS, S3, DFS, etc).
 
 Examples:
+
 s3://[bucketname]/enwiki-20190101-pages-articles-multistream.xml.bz2
+
 adl://[account].azuredatalakestore.net/wiki/enwiki-20190101-pages-articles-multistream.xml.bz2
+
 hdfs://wiki/enwiki-20190101-pages-articles-multistream.xml.bz2
+
 /dbfs/wiki/enwiki-20190101-pages-articles-multistream.xml.bz2
+
 ### --destdbname 
 The name for the folder that will house the generated files
 
