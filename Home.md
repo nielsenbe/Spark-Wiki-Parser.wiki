@@ -10,7 +10,7 @@ It is true that there are many [Wikipedia parsers](https://www.mediawiki.org/wik
 ## Does this application make sense for your needs?
 This application is designed to be used with Apache Spark and a cluster.  This application will also work in local mode, but you'll probably want to use a partial dump file for testing.  You can parse a full file using a single node, it'll just take a while. (8+ hours)  If you have no intention to use a cluster or don't need the data cleaning this app provides then you may want to look into these projects:
 * [json-wikipedia](https://github.com/diegoceccarelli/json-wikipedia)
-* [wikiextractor](https://github.com/attardi/wikiextractor)
+* [Wiki Parser](https://dizzylogic.com/wiki-parser/)
 * [mwparserfromhell](https://github.com/earwig/mwparserfromhell)
 * [All Parsers](https://www.mediawiki.org/wiki/Alternative_parsers)
 
