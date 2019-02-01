@@ -18,7 +18,7 @@
 * Templates are macros to other Wikipedia pages.  By default they are left un-expanded.
 * Nested templates are separated.
 * Wikipedia links are added to the text as they often are part of the paragraph:
-    - Albedo is an important concept in [[climatology]], [[astronomy]], and environmental management
+    - Albedo is an important concept in ``[[climatology]], [[astronomy]]``, and environmental management
 * Links and templates are extracted from tables but the text is not.
 * Tables are converted to an HTML format.  Table converted to HTML form.  Wiki tables are tricky to capture in a common structured form.  Columns and rows can be merged.  Table header tags can be abused. We default to leaving it in HTML and let the caller deal with it.
 
