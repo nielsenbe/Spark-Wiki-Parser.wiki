@@ -38,3 +38,18 @@ Load the Databricks XML library to the server:
 Create a new job.  Load this jar to the server.
 Supply the arguments as defined above.
 
+## Spark submit
+Example:
+``
+spark-submit \
+--master yarn \
+--deploy-mode cluster \
+--executor-cores 5 \
+--num-executors 6 \
+--executor-memory 35g \
+--class "com.github.nielsenbe.sparkwikiparser.wikipedia.sparkdbbuild.DatabaseBuildMain" \
+--packages com.databricks:spark-xml_2.11:0.5.0 \
+"s3://[bucket]/spark-wiki-parser-assembly-0.10.jar" \
+"--dumpfile" "s3://bnielsenemr/enwiki-20171020-pages-articles.xml.bz2" \
+"--destloc" "s3://[bucket]/wkp/"
+``
