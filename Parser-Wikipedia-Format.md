@@ -117,4 +117,48 @@ Any link that is internal to Wikimedia.
 We do two very important cleaning steps with internal Wikimedia links.  The first is that we normalize for redirects.  For example [Apple tree], [Apple (Fruit)], [Apples] all redirect to [Apple].  If you do not account for redirects in links then these links would all count for different articles.
 The second major cleaning is that often editors will use enwikipedia.org/link instead of the proper [[Article Name]] format.  The transform SQL does its best to convert those mistakes back.
 
- 
+ ### wkp_table
+This table holds all tables, lists, and unordered lists.
+* parent_page_id -> Wikimedia Id for the page
+* parent_revision_id -> Revision Id element is associated with
+* parent_header_id -> The header the element is a child of.
+* element_id -> Unique (to the page) integer for an element.
+* tableHtmlType -> The primary html element of the table TABLE, OL, UL, or DL
+* caption -> Table title (if any).
+* html -> Table in HTML format using <DL> <OL> or <TABLE> tags depending on type
+Table converted to HTML form.  Wiki tables are tricky to capture in a common structured form.  Columns and rows can be merged.  Table header tags can be abused.  We default to leaving it in HTML and let the caller deal with it.
+
+### wkp_tag
+Contains info about an HTML tag.  Mostly these are tags that Sweble cannot parse.  Special XML tags that are not handled else where in the code.  For the most part, ref and math are the main ones.
+* parent_page_id -> Wikimedia Id for the page
+* parent_revision_id -> Revision Id element is associated with
+* parent_header_id -> The header the element is a child of.
+* element_id -> Unique (to the page) integer for an element.
+* tag -> tag name (without brackets)
+* tag_value -> contents inside of the tags
+
+### wkp_template
+Templates are macros for Wikipedia.  They allow common code to be shared among articles.  For example {{Global warming}} will create a table with links that are common to all GW related pages.  Any change to the template will reflect on all pages that use that template.
+* parent_page_id -> Wikimedia Id for the page
+* parent_revision_id -> Revision Id element is associated with
+* parent_header_id -> The header the element is a child of.
+* element_id -> Unique (to the page) integer for an element.
+* template_type -> name of the template
+* is_info_box -> Info boxes are a special kind of Wikipedia template.  They are tables of information found on the upper right hand side of an article.  They contain valuable key value pair information.
+
+### wkp_template_param
+A template may have 0 to many  parameters.  They can be named parameters or positional.
+* parent_page_id -> Wikimedia Id for the page
+* parent_revision_id -> Revision Id element is associated with
+* parent_header_id -> The header the element is a child of.
+* element_id -> Unique (to the page) integer for an element.
+* param_name -> Name.  If positional it will be *POS_[order]
+* param_value -> value of the parameter
+
+### wkp_text
+The natural language text of a Wikipedia article.  The wikicode parsing process isn't an exact process and some artifacts and junk are to be expected.
+* parent_page_id -> Wikimedia Id for the page
+* parent_revision_id -> Revision Id element is associated with
+* parent_header_id -> The header the element is a child of.
+* text -> text fragment
+* text_length -> character count of the text fragment
