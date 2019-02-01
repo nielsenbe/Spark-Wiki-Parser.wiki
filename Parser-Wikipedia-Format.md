@@ -125,8 +125,7 @@ This table holds all tables, lists, and unordered lists.
 * element_id -> Unique (to the page) integer for an element.
 * tableHtmlType -> The primary html element of the table TABLE, OL, UL, or DL
 * caption -> Table title (if any).
-* html -> Table in HTML format using <DL> <OL> or <TABLE> tags depending on type
-Table converted to HTML form.  Wiki tables are tricky to capture in a common structured form.  Columns and rows can be merged.  Table header tags can be abused.  We default to leaving it in HTML and let the caller deal with it.
+* html -> Table in HTML format using <DL> <OL> or <TABLE> tags depending on type Table converted to HTML form.  Wiki tables are tricky to capture in a common structured form.  Columns and rows can be merged.  Table header tags can be abused.  We default to leaving it in HTML and let the caller deal with it.
 
 ### wkp_tag
 Contains info about an HTML tag.  Mostly these are tags that Sweble cannot parse.  Special XML tags that are not handled else where in the code.  For the most part, ref and math are the main ones.
