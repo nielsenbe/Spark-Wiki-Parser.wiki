@@ -80,12 +80,10 @@ wf.parseFileAndCreateDatabase(spark, args)
 ## Launch in notebook.  Retrieve intermediate Dataset.
 ```
 import com.github.nielsenbe.sparkwikiparser.wikipedia.sparkdbbuild._
-
 import com.github.nielsenbe.sparkwikiparser.wikipedia.WikipediaPage
 
 val arg = Arguments("s3://[bucket]/spark-wiki-parser-assembly-0.10.jar",  "s3://[bucket]/wkp/", "parquet")
 
 val parser = new ParserFunctions()
-
 val parsedItems = parser.getWikipediaAsDataSet(spark, args)
 ```
