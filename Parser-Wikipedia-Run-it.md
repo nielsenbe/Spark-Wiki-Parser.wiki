@@ -20,15 +20,11 @@ hdfs://wiki/enwiki-20190101-pages-articles-multistream.xml.bz2
 
 /dbfs/wiki/enwiki-20190101-pages-articles-multistream.xml.bz2
 
-### --destdbname 
-The name for the folder that will house the generated files
 
-Examples:
-wkp
-### --destdbloc (optional)
-Path to put the database, if null then Spark default will be used. (spark.sql.warehouse.dir)
-Generally a relative path will work.
-### --destdbformat (optional)
+### --destloc (optional)
+The path to where the parser should store the files.
+
+### --destformat (optional)
 File format for DB tables.  Default is parquet.
 
 Examples:
