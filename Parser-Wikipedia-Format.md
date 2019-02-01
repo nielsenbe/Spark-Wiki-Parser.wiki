@@ -1,9 +1,3 @@
-## General formatting / cleaning
-* Formatting tags (bold, italic, etc) are removed
-* Lists are turned into tables
-* Image links are transformed into Wiki links
-* The Sweble parser has issues with some <ref> tags.  By default we do not reparse as it would considerably increase the parsing time.  The option to try to extract the elements is off by default.
-
 ## General structure
 * Redirect
 * Page
@@ -16,6 +10,23 @@
         * Template Parameters
         * Text
 
+## Initial parsing / cleaning notes
+* Formatting tags (bold, italic, etc) are removed
+* Lists are turned into tables
+* Image links are transformed into Wiki links
+* The Sweble parser has issues with some <ref> tags.  By default we do not re-parse as it would considerably increase the parsing time.  The option to try to extract the elements is off by default.
+* Templates are macros to other Wikipedia pages.  By default they are left un-expanded.
+* Nested templates are separated.
+* Wikipedia links are added to the text as they often are part of the paragraph:
+    - Albedo is an important concept in [[climatology]], [[astronomy]], and environmental management
+* Links and templates are extracted from tables but the text is not.
+* Tables are converted to an HTML format.  Table converted to HTML form.  Wiki tables are tricky to capture in a common structured form.  Columns and rows can be merged.  Table header tags can be abused. We default to leaving it in HTML and let the caller deal with it.
+
+## Intermediate Dataset format
+The parser produces a Dataset of Java Objects.  In the default process this is immediately flattened into data frames, cleaned, and sent to files.  The format of this Dataset is detailed in the domain class:
+
+## SQL for cleaning / transformation
+Most of the cleaning happens post parsing in Spark SQL.  The definitions can be found here:
 
 ## Data Dictionary
 This is the format of the database when the default settings are used.
@@ -34,3 +45,6 @@ This is the format of the database when the default settings are used.
 * wiki_link_count -> number of links to Wikipedia articles
 * template_count -> number of templates in article
 * cleanup_template_count -> number of templates with type: "CLEANUP", "CLEANUP AFD", "CLEANUP SECTION", "CLEANUP-REORGANIZE","CLEANUP-REWRITE", "REQUIRES ATTENTION", "CLEANUP TRANSLATION","CLEANUP-PR","COPY EDIT", "COPYEDIT", "COPY EDIT-SECTION"
+
+The major post process cleaning items are splitting the title into entity and sense and providing the English names for the namespaces.
+
