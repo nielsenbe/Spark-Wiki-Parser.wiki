@@ -1,6 +1,8 @@
 ## Cluster Recommendations
 The parsing phase is much more compute and memory intensive then the raw file size (15 GB compressed) would indicate.
-Spark 2.0+ 
+Parser is compatible down to 2.0+.
+
+With 20 cores and 100GB of RAM parsing will take 2-3 hours.  Adding more cores will roughly decrease that time in a linear fashion.
 
 ## Required Jars
 [XML Data Source for Apache Spark](https://github.com/databricks/spark-xml)
