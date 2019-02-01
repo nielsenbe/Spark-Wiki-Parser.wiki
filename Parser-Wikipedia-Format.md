@@ -7,14 +7,14 @@
 ## General structure
 * Redirect
 * Page
-** Header
-*** External Link
-*** Wiki Link
-*** Table
-*** Tag
-*** Template
-*** Template Parameters
-*** Text
+    * Header
+        * External Link
+        * Wiki Link
+        * Table
+        * Tag
+        * Template
+        * Template Parameters
+        * Text
 
 
 ## Data Dictionary
