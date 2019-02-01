@@ -35,10 +35,6 @@ json
 orc
 csv
 
-## Launch in Databricks
-Load the Databricks XML library to the server:
-Create a new job.  Load this jar to the server.
-Supply the arguments as defined above.
 
 ## Spark submit
 Example:
@@ -54,4 +50,14 @@ spark-submit \
 "s3://[bucket]/spark-wiki-parser-assembly-0.10.jar" \
 "--dumpfile" "s3://bnielsenemr/enwiki-20171020-pages-articles.xml.bz2" \
 "--destloc" "s3://[bucket]/wkp/"
+``
+
+## Launch in notebook
+Load the Spark XML and Spark-Wiki-Parser jars to the environment.
+``
+import com.github.nielsenbe.sparkwikiparser.wikipedia.sparkdbbuild._
+val arg = Arguments("s3://[bucket]/spark-wiki-parser-assembly-0.10.jar",  "s3://[bucket]/wkp/", "parquet")
+
+val wf = new DatabaseBuildFull()
+    wf.parseFileAndCreateDatabase(spark, args)
 ``
