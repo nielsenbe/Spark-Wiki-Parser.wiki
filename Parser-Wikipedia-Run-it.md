@@ -39,7 +39,7 @@ csv
 ## Spark submit
 Example:
 
-```Shell
+```ShellSession
 spark-submit \
 --master yarn \
 --deploy-mode cluster \
