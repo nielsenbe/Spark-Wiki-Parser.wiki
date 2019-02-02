@@ -1,6 +1,6 @@
 ## General structure
 * Redirect
-* Page (~5m rows)
+* Page
     * Header
         * External Link
         * Wiki Link
