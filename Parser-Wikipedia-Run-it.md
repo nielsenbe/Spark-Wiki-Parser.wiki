@@ -35,6 +35,8 @@ json
 orc
 csv
 
+### --lowmemorymode
+Caches the intermediate dataset on disk instead of in memory.  User will need to clean up the temp file when run is complete.  True/false
 
 ## Spark submit
 Example:
