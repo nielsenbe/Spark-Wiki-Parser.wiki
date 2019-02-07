@@ -62,7 +62,11 @@ Load the Spark XML and Spark-Wiki-Parser jars to the environment.
 ```scala
 import com.github.nielsenbe.sparkwikiparser.wikipedia.sparkdbbuild._
 
-val arg = Arguments("s3://[bucket]/spark-wiki-parser-assembly-0.10.jar",  "s3://[bucket]/wkp/", "parquet")
+val dumpFile = "s3://[bucket name]/[dump file name]"
+val destinationFolder = "s3://[bucket]/wkp/"
+val destinationFormat = "parquet"
+val lowMemoryMode = false
+val args = Arguments(dumpFile, destinationFolder, destinationFormat, lowMemoryMode)
 
 val wf = new DatabaseBuildFull()
 wf.parseFileAndCreateDatabase(spark, args)
@@ -73,7 +77,12 @@ wf.parseFileAndCreateDatabase(spark, args)
 import com.github.nielsenbe.sparkwikiparser.wikipedia.sparkdbbuild._
 import com.github.nielsenbe.sparkwikiparser.wikipedia.WikipediaPage
 
-val arg = Arguments("s3://[bucket]/spark-wiki-parser-assembly-0.10.jar",  "s3://[bucket]/wkp/", "parquet")
+val dumpFile = "s3://[bucket name]/[dump file name]"
+val destinationFolder = "s3://[bucket]/wkp/"
+val destinationFormat = "parquet"
+val lowMemoryMode = false
+
+val args = Arguments(dumpFile, destinationFolder, destinationFormat, lowMemoryMode)
 
 val parser = new ParserFunctions()
 val parsedItems = parser.getWikipediaAsDataSet(spark, args)
