@@ -51,8 +51,8 @@ spark-submit \
 --class "com.github.nielsenbe.sparkwikiparser.wikipedia.sparkdbbuild.DatabaseBuildMain" \
 --packages com.databricks:spark-xml_2.11:0.5.0 \
 "s3://[bucket]/spark-wiki-parser-assembly-0.10.jar" \
-"--dumpfile" "s3://bnielsenemr/enwiki-20171020-pages-articles.xml.bz2" \
-"--destloc" "s3://[bucket]/wkp/"
+"--dumpfile" "s3://[bucket name]/[dump name]" \
+"--destloc" "s3://[bucket name]/wkp/"
 ```
 
 
