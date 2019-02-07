@@ -6,6 +6,7 @@ With 20 cores and 100GB of RAM parsing will take 2-3 hours.  Adding more cores w
 
 ## Required Jars
 [XML Data Source for Apache Spark](https://github.com/databricks/spark-xml)
+
 Maven coordinates:  com.databricks:spark-xml_2.11:[version]
 
 ## Arguments
@@ -36,7 +37,7 @@ orc
 csv
 
 ### --lowmemorymode (optional)
-Caches the intermediate dataset on disk instead of in memory.  User will need to clean up the temp file when run is complete.  True/false
+Caches the intermediate dataset on disk instead of in memory.  User will need to clean up the temp file when run is complete.  Files are stored in [--destformat]/stg   True/false
 
 ## Spark submit
 Example:
