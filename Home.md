@@ -28,7 +28,3 @@ Apache Spark was chosen for a number of reasons.  The primary reason is that it 
   *  We also assume that this data will be used in bulk and that minor parsing errors are not a huge concern.
 * Take advantage of Spark's built in data import and export functionality.
   * No need to reinvent the wheel.
-
-## Next Steps
-
-[Getting Started](https://github.com/nielsenbe/Spark-Wiki-Parser/wiki/Getting-Started)
