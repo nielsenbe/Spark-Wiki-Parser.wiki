@@ -14,6 +14,8 @@ This application is designed to be used with Apache Spark and a cluster.  This a
 * [mwparserfromhell](https://github.com/earwig/mwparserfromhell)
 * [All Parsers](https://www.mediawiki.org/wiki/Alternative_parsers)
 
+If you just need a very specific component (just links or just templates) then DBPedia might be a better fit: [DBPedia](https://wiki.dbpedia.org/develop/datasets)
+
 ## Why Spark?
 Apache Spark was chosen for a number of reasons.  The primary reason is that it offers excellent support for working with numerous data formats.  Reading the compressed BZ2 Wikipedia dump is just a few lines of code.  The secondary reason is taking advantage of Spark's data frame and machine learning libraries.  The data frame / data set library makes analyzing and joining data simple.  The machine learning library has a wealth of useful tools.  Lastly Spark makes the dump's size (15GB compressed ~80GB uncompressed) manageable.
 
