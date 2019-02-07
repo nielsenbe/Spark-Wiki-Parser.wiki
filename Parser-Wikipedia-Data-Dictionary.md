@@ -23,10 +23,10 @@
 * Tables are converted to an HTML format.  Table converted to HTML form.  Wiki tables are tricky to capture in a common structured form.  Columns and rows can be merged.  Table header tags can be abused. We default to leaving it in HTML and let the caller deal with it.
 
 ## Intermediate Dataset format
-The parser produces a Dataset of Java Objects.  In the default process this is immediately flattened into data frames, cleaned, and sent to files.  The format of this Dataset is detailed in the domain class:
+The parser produces a Dataset of Java Objects.  In the default process this is immediately flattened into data frames, cleaned, and sent to files.  The format of this Dataset is detailed in the [domain class](https://github.com/nielsenbe/Spark-Wiki-Parser/blob/master/src/main/scala/com/github/nielsenbe/sparkwikiparser/wikipedia/wkpDomain.scala):
 
 ## SQL for cleaning / transformation
-Most of the cleaning happens post parsing in Spark SQL.  The definitions can be found here:
+Most of the cleaning happens post parsing in Spark SQL.  The definitions can be found [here](https://github.com/nielsenbe/Spark-Wiki-Parser/tree/master/src/main/resources):
 
 ## Data Dictionary
 This is the format of the database when the default settings are used.
