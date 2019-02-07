@@ -39,7 +39,7 @@ Top level information for a page item in the Wiki dump.  Could be an article or 
 * sense -> right party of the entity_(sense) format for example: Cars_(film)
 * name_space_num -> Wikipedia namespace of the article [Namespace](https://en.wikipedia.org/wiki/Wikipedia:Namespace)
 * name_space_text -> textual representation of the name space
-* page_type -> similar to namespace, but Articles are split into ARTICLE, REDIRECT, DISAMBIGUATION, and LIST.
+* page_type -> similar to namespace, but Articles are split into ARTICLE, REDIRECT, DISAMBIGUATION, and LIST.  Based on heuristics.
 * revision_id -> unique identifier for page revision.  If history is not being used this can be ignored.
 * revision_date -> date of revision
 * text_length -> estimate of text length of entire article
@@ -125,7 +125,7 @@ This table holds all tables, lists, and unordered lists.
 * element_id -> Unique (to the page) integer for an element.
 * tableHtmlType -> The primary html element of the table TABLE, OL, UL, or DL
 * caption -> Table title (if any).
-* html -> Table in HTML format using ``<DL> <OL> or <TABLE>`` tags depending on type Table converted to HTML form.  Wiki tables are tricky to capture in a common structured form.  Columns and rows can be merged.  Table header tags can be abused.  We default to leaving it in HTML and let the caller deal with it.  The transform SQL also excludes many blank or empty tables.
+* html -> Table in HTML format using ``<DL> <OL> or <TABLE>`` tags depending on type Table converted to HTML form.  Wiki tables are tricky to capture in a common structured form.  Columns and rows can be merged.  Table header tags can be abused.  We default to leaving it in HTML and let the caller deal with it.  The transform SQL also excludes many blank or empty tables.  Empty tables are excluded from final result.
 
 ### wkp_tag
 Contains info about an HTML tag.  Mostly these are tags that Sweble cannot parse.  Special XML tags that are not handled else where in the code.  For the most part, ref and math are the main ones.
@@ -161,3 +161,4 @@ The natural language text of a Wikipedia article.  The wikicode parsing process 
 * parent_header_id -> The header the element is a child of.
 * text -> text fragment
 * text_length -> character count of the text fragment
+Sections that are empty or have less than 20 characters are removed.
