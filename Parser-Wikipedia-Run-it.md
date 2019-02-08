@@ -112,6 +112,8 @@ val parsedItems = parser.getWikipediaAsDataSet(spark, args)
 ```
 
 # Helpful Links
-Load external libraries for Apache Zeppelin [Link](http://zeppelin.apache.org/docs/0.6.0/manual/dependencymanagement.html)
+Load external libraries for Apache Zeppelin [Link](http://zeppelin.apache.org/docs/0.6.0/manual/dependencymanagement.html) [Azure/Livy Specific](https://docs.microsoft.com/en-us/azure/hdinsight/spark/apache-spark-zeppelin-notebook)
+
 Load external libraries for Jupyter [Link](https://docs.microsoft.com/en-us/azure/hdinsight/spark/apache-spark-jupyter-notebook-use-external-packages)
+
 Load external libraries for Databricks [Link]
