@@ -24,7 +24,7 @@ hdfs://wiki/enwiki-20190101-pages-articles-multistream.xml.bz2
 /dbfs/wiki/enwiki-20190101-pages-articles-multistream.xml.bz2
 
 
-### --destloc (optional)
+### --destloc
 The path to where the parser should store the files.
 
 ### --destformat (optional)
