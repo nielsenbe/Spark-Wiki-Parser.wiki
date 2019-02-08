@@ -63,6 +63,7 @@ Load the Spark XML and Spark-Wiki-Parser jars to the environment.
 ```scala
 import com.github.nielsenbe.sparkwikiparser.wikipedia.sparkdbbuild._
 
+// Give location of dump file and 
 val dumpFile = "s3://[bucket name]/[dump file name]"
 val destinationFolder = "s3://[bucket]/wkp/"
 val destinationFormat = "parquet"
