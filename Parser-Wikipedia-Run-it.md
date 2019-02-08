@@ -26,9 +26,11 @@ Parser is compatible down to 2.0+.
 With 20 cores and 100GB of RAM parsing will take 2-3 hours.  Adding more cores will roughly decrease that time in a linear fashion.
 
 ## Required Jars
-[XML Data Source for Apache Spark](https://github.com/databricks/spark-xml)
-
-Maven coordinates:  com.databricks:spark-xml_2.11:[version]
+[Package version depends on your Spark cluster version](https://github.com/databricks/spark-xml)
+```
+com.databricks:spark-xml_2.11:0.5.0
+com.github.nielsenbe:spark-wiki-parser_2.11:1.0
+```
 
 ## Arguments
 ### --dumpfile
@@ -79,7 +81,7 @@ spark-submit \
 
 
 ## Launch in notebook
-Load the Spark XML and Spark-Wiki-Parser jars to the environment.
+Load the Spark XML and Spark-Wiki-Parser Maven coordinates to the environment.
 
 ```scala
 import com.github.nielsenbe.sparkwikiparser.wikipedia.sparkdbbuild._
