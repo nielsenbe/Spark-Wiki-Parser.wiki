@@ -1,3 +1,24 @@
+## Get the dump file.
+This application reads data from the MediaWiki xml dump files.  These are BZ2 compressed XML files.  Wikipedia is the largest (~ 15 GB compressed).  They also break the files into 50 smaller parts (useful for testing).  
+Main site:
+
+[Wikimedia Downloads](https://dumps.wikimedia.org/backup-index.html)
+
+[Mirrors](https://dumps.wikimedia.org/mirrors.html)
+
+* enwiki = English Wikipedia
+* enwiki-[date]-pages-articles.xml.bz2 = Full backup
+* enwiki-[date]-pages-articles1.xml-p[id].bz2 = Full backup divided into 50 pieces
+
+Caution using this file format:
+* pages-meta-history = Contains all revisions for a page.  This greatly increases the size (into terabytes) and for most tasks is not needed.
+
+Do not use this file format:
+* pages-meta-current = Contains user pages and discussion pages.  These are not supported by the parser.
+
+The basic element of the dump files is the 'page'.  All pages have roughly the same element layout.  A page can be a redirect (no wikitext), a standard Wikipedia article, a template, or a variety of other constructs.
+
+
 ## Cluster Recommendations
 The parsing phase is much more compute and memory intensive then the raw file size (15 GB compressed) would indicate.
 Parser is compatible down to 2.0+.
