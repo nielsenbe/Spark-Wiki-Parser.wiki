@@ -63,22 +63,20 @@ csv
 Caches the intermediate dataset on disk instead of in memory.  User will need to clean up the temp file when run is complete.  Files are stored in [--destformat]/stg   True/false
 
 ## Spark submit
+[Spark Submit Documentation](https://spark.apache.org/docs/latest/submitting-applications.html)
 Example:
 
 ```ShellSession
 spark-submit \
---master yarn \
---deploy-mode cluster \
---executor-cores 5 \
---num-executors 6 \
---executor-memory 35g \
+[Cluster settings (--master local, --master yarn, etc]
 --class "com.github.nielsenbe.sparkwikiparser.wikipedia.sparkdbbuild.DatabaseBuildMain" \
---packages com.databricks:spark-xml_2.11:0.5.0 \
-"s3://[bucket]/spark-wiki-parser-assembly-0.10.jar" \
-"--dumpfile" "s3://[bucket name]/[dump name]" \
-"--destloc" "s3://[bucket name]/wkp/"
+--packages com.databricks:spark-xml_2.11:0.5.0,com.github.nielsenbe:spark-wiki-parser_2.11:1.0 \
+"" \
+"--dumpfile" "[dump file location]" \
+"--destloc" "[dest file location]"
 ```
 
+We are running the job from the maven package instead of a supplied jar.  This is a little non standard but works.
 
 ## Launch in notebook
 Load the Spark XML and Spark-Wiki-Parser Maven coordinates to the environment.
@@ -112,3 +110,8 @@ val args = Arguments(dumpFile, destinationFolder, destinationFormat, lowMemoryMo
 val parser = new ParserFunctions()
 val parsedItems = parser.getWikipediaAsDataSet(spark, args)
 ```
+
+# Helpful Links
+Load external libraries for Apache Zeppelin [Link](http://zeppelin.apache.org/docs/0.6.0/manual/dependencymanagement.html)
+Load external libraries for Jupyter [Link](https://docs.microsoft.com/en-us/azure/hdinsight/spark/apache-spark-jupyter-notebook-use-external-packages)
+Load external libraries for Databricks [Link]
